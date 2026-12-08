@@ -4,27 +4,21 @@ import java.util.ArrayList;
 
 public class Molecule {
 
-	private ArrayList<Atom> atoms;
-	private String nom;
-	private double molarMass;
+	private final ArrayList<Atom> atoms;
+	private final String name;
+	private final double molarMass;
 	
-	public Molecule(ArrayList<Atom> atoms, String nom) {
+	public Molecule(ArrayList<Atom> atoms, String name, double molarMass) {
 		this.atoms=atoms;
-		this.nom=nom;
-		double mass = 0;
-		//Since the molecule's molar mass is an information derived from its atoms molar mass, we calculate it to avoid inconsistencies.
-		for (Atom atom : atoms) {
-			mass+=atom.molarMass();
-		}
-		
-		this.molarMass= mass;
+		this.name=name;
+		this.molarMass=molarMass;
 	}
 	//Fluent notation for getters
 	public ArrayList<Atom> atoms(){
 		return this.atoms;
 	}
-	public String nom() {
-		return this.nom;
+	public String name() {
+		return this.name;
 	}
 	public double molarMass() {
 		return this.molarMass;
