@@ -1,17 +1,18 @@
 package Model;
 
 import java.util.ArrayList;
+import java.util.OptionalDouble;
 
 public class Molecule {
 
 	private final ArrayList<Atom> atoms;
 	private final String name;
-	private final double molarMass;
+	private OptionalDouble molarMass;
 	
-	public Molecule(ArrayList<Atom> atoms, String name, double molarMass) {
+	public Molecule(ArrayList<Atom> atoms, String name) {
 		this.atoms=atoms;
 		this.name=name;
-		this.molarMass=molarMass;
+	
 	}
 	//Fluent notation for getters
 	public ArrayList<Atom> atoms(){
@@ -21,7 +22,7 @@ public class Molecule {
 		return this.name;
 	}
 	public double molarMass() {
-		return this.molarMass;
+		return this.molarMass.getAsDouble();
 	}
 	public void add(Atom atom) {
 		this.atoms.add(atom);
