@@ -6,20 +6,17 @@ public class MoleculeBuilder {
 
 	private String name;
 	private ArrayList<Atom> atoms;
-	private double molarMass;
+	
 	
 	public MoleculeBuilder() {
-	
+	this.atoms= new ArrayList<>();
 	}
 	
 	public MoleculeBuilder setName(String name) {
 		this.name=name;
 		return this;
 	}
-	public MoleculeBuilder setMolarMass(double molarMass) {
-		this.molarMass=molarMass;
-		return this;
-	}
+	
 	public MoleculeBuilder setAtoms (ArrayList<Atom> atoms) {
 		this.atoms=atoms;
 		return this;
@@ -32,6 +29,6 @@ public class MoleculeBuilder {
 		return new MoleculeBuilder();
 	}
 	public Molecule build() {
-		return new Molecule(this.atoms, this.name, this.molarMass);
+		return new Molecule(this.atoms, this.name);
 	}
 }
